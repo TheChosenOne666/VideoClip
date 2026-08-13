@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>02 · 项目主页 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  .proj-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); overflow-y: auto; padding-bottom: 10px; }
+  .proj-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
+  .proj-card .cover { aspect-ratio: 16/9; position: relative; }
+  .proj-card .cover .status { position: absolute; left: 10px; top: 10px; z-index: 2; }
+  .proj-card .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .proj-card .name { font-size: var(--fs-lg); font-weight: 600; }
+  .proj-card .meta { font-size: var(--fs-xs); color: var(--text-3); display: flex; gap: 10px; }
+  .proj-card .foot { display: flex; gap: 8px; margin-top: 6px; }
+  .new-card {
+    aspect-ratio: auto; min-height: 100%; border: 1.5px dashed var(--border-light);
+    border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 10px;
+    align-items: center; justify-content: center; color: var(--text-3);
+    background: transparent; font-size: var(--fs-md);
+  }
+  .new-card .plus { width: 44px; height: 44px; border-radius: 50%; border: 1.5px dashed var(--border-light);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .viral-entry {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(245,158,11,.08), rgba(99,102,241,.08));
+    border: 1px solid rgba(245,158,11,.25); border-radius: var(--r-lg);
+  }
+  .viral-entry .ic {
+    width: 38px; height: 38px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, var(--amber), var(--primary));
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>视频剪辑 Agent</div>
+    <div class="side-section">项目</div>
+    <div class="side-item active"><span class="dot"></span>全部项目</div>
+    <div class="side-item"><span class="dot"></span>直播复盘切片</div>
+    <div class="side-item"><span class="dot"></span>课程精剪</div>
+    <div class="side-item"><span class="dot"></span>播客高光</div>
+    <div class="side-section">功能</div>
+    <div class="side-item"><span class="dot"></span>爆款分析</div>
+    <div class="side-item"><span class="dot"></span>资源库</div>
+    <div class="side-item"><span class="dot"></span>用量统计</div>
+    <div class="side-foot">
+      <div class="side-item"><span class="dot"></span>设置</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="title">全部项目</span>
+      <span class="tag">4 个项目</span>
+      <div class="spacer"></div>
+      <div class="top-meta"><div class="avatar-circle">L</div>创作者小李</div>
+      <span class="muted">今日 1 个任务</span>
+      <button class="btn primary">＋ 新建项目</button>
+    </div>
+
+    <div class="page">
+      <!-- 爆款分析入口（差异化功能） -->
+      <div class="viral-entry">
+        <div class="ic"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+        <div class="col" style="gap:2px; flex:1">
+          <span style="font-size: var(--fs-lg); font-weight: 600">爆款分析</span>
+          <span class="muted">上传参考视频，AI 提取爆款特征（钩子/节奏/字幕/BGM），一键复用到你的视频</span>
+        </div>
+        <button class="btn primary">前往分析</button>
+      </div>
+
+      <div class="grid-cards proj-grid">
+        <div class="new-card">
+          <div class="plus">＋</div>
+          <span>新建项目</span>
+          <span class="muted">上传视频文件开始剪辑</span>
+        </div>
+
+        <div class="proj-card">
+          <div class="cover ph-thumb"><span class="status tag green">就绪</span></div>
+          <div class="body">
+            <div class="name">直播复盘切片</div>
+            <div class="meta"><span>源视频 1 条</span><span>切片 5 条</span><span>10 分钟前</span></div>
+            <div class="foot">
+              <button class="btn sm primary">打开工作台</button>
+              <button class="btn sm ghost">归档</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="cover ph-thumb"><span class="status tag cyan">ASR 进行中 62%</span></div>
+          <div class="body">
+            <div class="name">课程精剪 · 第 12 讲</div>
+            <div class="meta"><span>源视频 1 条</span><span>时长 4:32</span><span>2 分钟前</span></div>
+            <div class="progress"><i style="width:62%"></i></div>
+            <div class="foot">
+              <button class="btn sm">查看进度</button>
+              <button class="btn sm ghost">取消任务</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="cover ph-thumb"><span class="status tag green">就绪</span></div>
+          <div class="body">
+            <div class="name">播客高光 · vol.28</div>
+            <div class="meta"><span>源视频 1 条</span><span>切片 3 条</span><span>昨天</span></div>
+            <div class="foot">
+              <button class="btn sm primary">打开工作台</button>
+              <button class="btn sm ghost">归档</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="cover ph-thumb"><span class="status tag red">上传失败</span></div>
+          <div class="body">
+            <div class="name">抖音素材二创</div>
+            <div class="meta"><span>网络中断 · 已重试 3 次</span></div>
+            <div class="foot">
+              <button class="btn sm">重新上传</button>
+              <button class="btn sm ghost">删除项目</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="annot">页面 02 · Home —— 本地账号项目列表；爆款分析入口；仅本地上传无直链下载</div>
+
+</body>
+</html>

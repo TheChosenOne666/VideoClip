@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>10 · 爆款分析 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  .analysis-layout { flex: 1; display: flex; gap: 16px; min-height: 0; }
+  .analysis-left { width: 360px; flex: none; display: flex; flex-direction: column; gap: 12px; }
+  .analysis-right { flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; overflow-y: auto; }
+  .upload-ref {
+    border: 1.5px dashed var(--border-light); border-radius: var(--r-lg);
+    padding: 24px 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center;
+    color: var(--text-2);
+  }
+  .upload-ref .ic { font-size: 30px; }
+  .ref-video {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .ref-video .screen { aspect-ratio: 9/16; max-height: 200px; position: relative; }
+  .ref-video .info { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .ref-notice {
+    padding: 8px 10px; border-radius: var(--r-sm); font-size: var(--fs-xs); color: var(--text-3);
+    background: var(--bg-panel-2); border: 1px dashed var(--border-light); line-height: 1.6;
+  }
+  .pattern-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .viral-card .cover { aspect-ratio: 16/9; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>视频剪辑 Agent</div>
+    <div class="side-section">项目</div>
+    <div class="side-item"><span class="dot"></span>全部项目</div>
+    <div class="side-section">功能</div>
+    <div class="side-item active"><span class="dot"></span>爆款分析</div>
+    <div class="side-item"><span class="dot"></span>资源库</div>
+    <div class="side-item"><span class="dot"></span>用量统计</div>
+    <div class="side-foot"><div class="side-item"><span class="dot"></span>设置</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="title"><svg class="ic-svg" viewBox="0 0 24 24" style="color:var(--amber)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> 爆款分析</span>
+      <span class="muted">上传参考视频 → AI 提取爆款特征 → 一键复用到你的视频</span>
+      <div class="spacer"></div>
+      <span class="tag amber">今日 2 次</span>
+    </div>
+
+    <div class="page">
+      <div class="analysis-layout">
+        <!-- 左侧：上传参考视频 -->
+        <div class="analysis-left">
+          <div class="card" style="padding:14px">
+            <b style="font-size: var(--fs-md)">上传参考视频</b>
+            <div class="muted" style="margin: 4px 0 10px">上传一条你想学习的爆款/竞品视频，AI 自动分析</div>
+
+            <div class="ref-video" style="margin-bottom: 10px">
+              <div class="screen ph-thumb" style="border-radius: var(--r-md) var(--r-md) 0 0">
+                <span class="tag amber" style="position:absolute; left:8px; top:8px">参考视频</span>
+                <span class="tag" style="position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.7); border-color:transparent; color:#fff">0:28 · 9:16</span>
+              </div>
+              <div class="info">
+                <span style="font-size: var(--fs-md); font-weight:600">参考：某爆款带货切片</span>
+                <span class="muted">已上传 · 分析完成</span>
+              </div>
+            </div>
+
+            <button class="btn primary block" style="margin-bottom:8px">重新上传参考视频</button>
+            <div class="ref-notice">
+              <svg class="ic-svg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 参考视频仅供分析学习，请确保您有权使用该视频。分析完成后 24 小时自动删除，平台不存储原视频内容。
+            </div>
+          </div>
+
+          <!-- 应用到目标视频 -->
+          <div class="card" style="padding:14px">
+            <b style="font-size: var(--fs-md)">应用到你的视频</b>
+            <div class="muted" style="margin: 4px 0 10px">选择一条你的视频，AI 将按爆款特征自动调整</div>
+            <select class="select" style="margin-bottom: 8px">
+              <option>直播复盘切片 · source.mp4 (4:46)</option>
+              <option>课程精剪 · source.mp4 (4:32)</option>
+            </select>
+            <div class="row" style="gap:6px; margin-bottom: 6px">
+              <label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>钩子结构</label>
+              <label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>节奏</label>
+            </div>
+            <div class="row" style="gap:6px; margin-bottom: 10px">
+              <label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>字幕风格</label>
+              <label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>BGM</label>
+            </div>
+            <button class="btn primary block"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> 应用爆款特征</button>
+          </div>
+        </div>
+
+        <!-- 右侧：分析结果 -->
+        <div class="analysis-right">
+          <div class="card">
+            <div class="row" style="margin-bottom: 10px">
+              <b style="font-size: var(--fs-lg)">爆款特征分析报告</b>
+              <span class="tag green">分析完成</span>
+              <div style="flex:1"></div>
+              <button class="btn sm">保存为特征卡</button>
+            </div>
+
+            <div class="viral-features">
+              <div class="feat-item">
+                <span class="feat-label">钩子类型</span>
+                <span class="feat-val">悬念 + 数据冲击</span>
+                <span class="muted">前 3 秒抛出"99% 的人不知道" + 大字数据</span>
+              </div>
+              <div class="feat-item">
+                <span class="feat-label">节奏（切换频率）</span>
+                <span class="feat-val">12 次/分钟</span>
+                <div class="feat-bar"><i style="width:80%"></i></div>
+                <span class="muted">偏快节奏 · 高于同类 80%</span>
+              </div>
+              <div class="feat-item">
+                <span class="feat-label">字幕风格</span>
+                <span class="feat-val">黄色大字 + 黑描边</span>
+                <span class="muted">底部居中 · 关键词高亮 · 弹跳动画</span>
+              </div>
+              <div class="feat-item">
+                <span class="feat-label">BGM 特征</span>
+                <span class="feat-val">电子 · 128 BPM</span>
+                <div class="feat-bar"><i style="width:65%"></i></div>
+                <span class="muted">节奏感强 · 音量 -8dB · 高潮处加强</span>
+              </div>
+              <div class="feat-item">
+                <span class="feat-label">结构占比</span>
+                <span class="feat-val">钩子 10% · 正文 60% · 高潮 20% · 结尾 10%</span>
+                <span class="muted">高潮在第 22-28 秒区间</span>
+              </div>
+              <div class="feat-item">
+                <span class="feat-label">变速点</span>
+                <span class="feat-val">2 处变速</span>
+                <span class="muted">0:08 加速 1.5x · 0:22 慢速 0.7x</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 节奏可视化 -->
+          <div class="card">
+            <b style="margin-bottom: 10px; display:block">节奏图谱</b>
+            <div class="muted" style="margin-bottom: 8px">参考视频的镜头切换节奏（柱状 = 切换点，高度 = 变化幅度）</div>
+            <div style="display:flex; align-items:flex-end; gap:2px; height:60px; padding: 4px 0">
+              <i style="flex:1; height:30%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:45%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:80%; background:var(--red); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:25%; background:var(--border-light); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:60%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:40%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:90%; background:var(--red); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:35%; background:var(--border-light); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:55%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:70%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:95%; background:var(--red); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:30%; background:var(--border-light); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:50%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:40%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+              <i style="flex:1; height:65%; background:var(--amber); border-radius:2px 2px 0 0"></i>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-3); margin-top:4px">
+              <span>0:00</span><span>0:07</span><span>0:14</span><span>0:21</span><span>0:28</span>
+            </div>
+          </div>
+
+          <!-- 已保存的特征卡 -->
+          <div class="card">
+            <div class="row" style="margin-bottom: 10px">
+              <b>我的爆款特征卡</b>
+              <span class="tag">3 张</span>
+              <div style="flex:1"></div>
+              <span class="muted">点击可应用到任意视频</span>
+            </div>
+            <div class="pattern-grid">
+              <div class="viral-card">
+                <div class="cover ph-thumb"></div>
+                <div class="body">
+                  <div style="font-weight:600">某爆款带货切片</div>
+                  <div class="feat-tags">
+                    <span class="tag amber">悬念钩子</span>
+                    <span class="tag cyan">12次/分</span>
+                    <span class="tag">电子BGM</span>
+                  </div>
+                  <button class="btn sm ghost">应用</button>
+                </div>
+              </div>
+              <div class="viral-card">
+                <div class="cover ph-thumb"></div>
+                <div class="body">
+                  <div style="font-weight:600">知识口播爆款</div>
+                  <div class="feat-tags">
+                    <span class="tag amber">数据钩子</span>
+                    <span class="tag cyan">8次/分</span>
+                    <span class="tag">轻快BGM</span>
+                  </div>
+                  <button class="btn sm ghost">应用</button>
+                </div>
+              </div>
+              <div class="viral-card">
+                <div class="cover ph-thumb"></div>
+                <div class="body">
+                  <div style="font-weight:600">剧情反转爆款</div>
+                  <div class="feat-tags">
+                    <span class="tag amber">冲突钩子</span>
+                    <span class="tag cyan">15次/分</span>
+                    <span class="tag">悬疑BGM</span>
+                  </div>
+                  <button class="btn sm ghost">应用</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="annot">页面 10 · 爆款分析页（差异化功能）—— 对应需求 §3.3 爆款分析复用 / §8 爆款分析规范 / §7 applyViralPattern 工具</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>09 · 用量统计 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  .stat-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .stat-card .lb { font-size: var(--fs-xs); color: var(--text-3); }
+  .stat-card .val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-card .sub2 { font-size: var(--fs-xs); color: var(--text-2); }
+  .chart { display: flex; align-items: flex-end; gap: 10px; height: 140px; padding: 10px 6px 0; }
+  .chart .bar-g { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .chart .bar { width: 60%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--primary), rgba(99,102,241,.35)); }
+  .chart .bar.today { background: linear-gradient(180deg, var(--cyan), rgba(34,211,238,.3)); }
+  .chart .d { font-size: 10px; color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>视频剪辑 Agent</div>
+    <div class="side-section">项目</div>
+    <div class="side-item"><span class="dot"></span>全部项目</div>
+    <div class="side-section">功能</div>
+    <div class="side-item"><span class="dot"></span>爆款分析</div>
+    <div class="side-item"><span class="dot"></span>资源库</div>
+    <div class="side-item active"><span class="dot"></span>用量统计</div>
+    <div class="side-foot"><div class="side-item"><span class="dot"></span>设置</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="title">用量统计</span>
+      <span class="tag cyan">本地部署</span>
+      <div class="spacer"></div>
+      <button class="btn sm ghost">导出报表</button>
+    </div>
+
+    <div class="page scroll-y">
+      <div class="grid-cards stat-grid">
+        <div class="stat-card">
+          <span class="lb">今日任务</span><span class="val">2</span>
+          <span class="sub2">无配额限制</span>
+        </div>
+        <div class="stat-card">
+          <span class="lb">本地存储占用</span><span class="val">1.36 GB</span>
+          <span class="sub2">磁盘可用 2.64 GB</span>
+          <div class="progress"><i style="width:34%"></i></div>
+        </div>
+        <div class="stat-card">
+          <span class="lb">本月任务</span><span class="val">42</span>
+          <span class="sub2">较上月 ↑ 15%</span>
+        </div>
+        <div class="stat-card">
+          <span class="lb">已导出成片</span><span class="val">38 条</span>
+          <span class="sub2">含多比例导出 12 条</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><b>近 7 日任务趋势</b><span class="muted">单位：条</span></div>
+        <div class="chart">
+          <div class="bar-g"><div class="bar" style="height:35%"></div><span class="d">08-07</span></div>
+          <div class="bar-g"><div class="bar" style="height:52%"></div><span class="d">08-08</span></div>
+          <div class="bar-g"><div class="bar" style="height:28%"></div><span class="d">08-09</span></div>
+          <div class="bar-g"><div class="bar" style="height:64%"></div><span class="d">08-10</span></div>
+          <div class="bar-g"><div class="bar" style="height:44%"></div><span class="d">08-11</span></div>
+          <div class="bar-g"><div class="bar" style="height:58%"></div><span class="d">08-12</span></div>
+          <div class="bar-g"><div class="bar today" style="height:67%"></div><span class="d">今天</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0; overflow:hidden">
+        <div class="row" style="padding:16px 18px 10px"><b>任务明细</b><span class="muted">按时间倒序</span></div>
+        <table class="table">
+          <thead><tr><th>时间</th><th>项目</th><th>类型</th><th>状态</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>23:41</td><td>直播复盘切片</td><td><span class="tag cyan">拆条</span></td><td><span class="tag green">完成</span></td><td>5 条切片 · 9:16+16:9</td></tr>
+            <tr><td>23:38</td><td>课程精剪 · 第 12 讲</td><td><span class="tag violet">对话剪辑</span></td><td><span class="tag cyan">进行中</span></td><td>ASR 62%</td></tr>
+            <tr><td>22:56</td><td>直播复盘切片</td><td><span class="tag amber">爆款分析</span></td><td><span class="tag green">完成</span></td><td>特征卡已保存</td></tr>
+            <tr><td>22:47</td><td>播客高光 · vol.28</td><td><span class="tag cyan">拆条</span></td><td><span class="tag green">完成</span></td><td>3 条切片 · 9:16</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="row"><b>API 调用统计（本月）</b><span class="muted">本地累计，成本由你的 API 账单承担</span></div>
+        <table class="table">
+          <thead><tr><th>服务</th><th>调用次数</th><th>用量</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>火山方舟 LLM</td><td>128 次</td><td>约 1.2M tokens</td><td>高光检测 / 对话剪辑 / 爆款分析</td></tr>
+            <tr><td>火山引擎 ASR</td><td>42 次</td><td>约 3.5 小时音视频</td><td>语音转字幕</td></tr>
+            <tr><td>Remotion 渲染</td><td>38 次</td><td>本地渲染</td><td>动态字幕 / 模板合成</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="annot">页面 09 · 用量统计 —— 本地任务/存储/趋势/API 调用统计；无配额限制、无计费；对应方案 v2.1 §14 可观测性</div>
+
+</body>
+</html>

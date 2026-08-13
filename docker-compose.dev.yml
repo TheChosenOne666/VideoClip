@@ -1,0 +1,29 @@
+# 本地开发基础设施（仅 PostgreSQL + Redis）
+# 业务进程（web/server/ai-worker/render）在宿主机本地运行，便于热重载调试。
+# 启动：docker compose -f docker-compose.dev.yml up -d
+# 停止：docker compose -f docker-compose.dev.yml down
+
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=vca
+      - POSTGRES_PASSWORD=vca
+      - POSTGRES_DB=vca
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  pg-data:
+  redis-data:

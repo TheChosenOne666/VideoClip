@@ -1,0 +1,26 @@
+{
+  "name": "video-clip-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "视频剪辑 Agent — 本地优先 AI 视频剪辑（NestJS + Python AI + Remotion + FFmpeg）",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @vca/shared build && pnpm --filter @vca/web dev",
+    "dev:server": "pnpm --filter @vca/shared build && pnpm --filter @vca/server start:dev",
+    "dev:render": "pnpm --filter @vca/shared build && pnpm --filter @vca/render dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @vca/server db:generate",
+    "db:push": "pnpm --filter @vca/server db:push",
+    "db:migrate": "pnpm --filter @vca/server db:migrate",
+    "db:studio": "pnpm --filter @vca/server db:studio",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up -d",
+    "docker:dev:down": "docker compose -f docker-compose.dev.yml down"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>06 · 导出弹窗 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  .workspace { flex: 1; display: flex; min-height: 0; }
+  .center { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 16px 20px; }
+  .player-wrap { width: 100%; max-width: 920px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); }
+  .export-list { display: flex; flex-direction: column; gap: 6px; max-height: 130px; overflow: hidden; }
+  .export-item { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--text-2); }
+  .estimate { display: flex; gap: 16px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--bg-panel-2); border: 1px solid var(--border); font-size: var(--fs-sm); color: var(--text-2); }
+  .estimate b { color: var(--text-1); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>视频剪辑 Agent</div>
+    <div class="side-section">当前项目</div>
+    <div class="side-item active"><span class="dot"></span>直播复盘切片</div>
+    <div class="side-section">功能</div>
+    <div class="side-item"><span class="dot"></span>资源库</div>
+    <div class="side-item"><span class="dot"></span>用量统计</div>
+    <div class="side-foot"><div class="side-item"><span class="dot"></span>设置</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="title">直播复盘切片</span>
+      <span class="tag green">切片已就绪</span>
+      <div class="spacer"></div>
+      <button class="btn sm primary">批量导出</button>
+    </div>
+    <div class="workspace">
+      <div class="center">
+        <div class="player-wrap">
+          <div class="player-screen">
+            <div class="subtitle-preview"><span>终场哨响，全场沸腾</span></div>
+            <div class="player-controls">
+              <div class="track">
+                <div class="rail"></div>
+                <div class="played" style="width:60%"></div>
+                <div class="head" style="left:60%"></div>
+              </div>
+              <div class="control-row">
+                <div class="play-btn"><svg class="ic-svg fill" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20"/></svg></div>
+                <span class="time">00:17 / 00:28</span>
+                <div style="flex:1"></div>
+                <span class="time"><svg class="ic-svg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span><span class="time"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 导出弹窗（需求 §11 导出能力） -->
+<div class="mask">
+  <div class="modal" style="width:600px">
+    <div class="modal-head">批量导出<span class="tag amber" style="margin-left:10px">5 条切片</span><span class="x"><svg class="ic-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></div>
+    <div class="modal-body">
+      <div class="export-list">
+        <div class="export-item"><label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label>开局三连决胜时刻<span class="muted">0:26</span></div>
+        <div class="export-item"><label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label>战术布置全解析<span class="muted">0:18</span></div>
+        <div class="export-item"><label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label>中路团战逆转<span class="muted">0:32</span></div>
+        <div class="export-item"><label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label>教练赛后点评金句<span class="muted">0:22</span></div>
+        <div class="export-item"><label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label>终场哨响高光混剪<span class="muted">0:28</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="col" style="gap:6px">
+        <label class="muted">格式</label>
+        <div class="seg-group">
+          <span class="seg active">MP4（H.264/AAC）</span>
+          <span class="seg">WebM（VP9）</span>
+          <span class="seg">GIF</span>
+        </div>
+      </div>
+
+      <div class="col" style="gap:6px">
+        <label class="muted">分辨率</label>
+        <div class="seg-group">
+          <span class="seg">720p</span>
+          <span class="seg active">1080p（默认）</span>
+          <span class="seg">原画</span>
+          <span class="seg">自定义</span>
+        </div>
+      </div>
+
+      <div class="col" style="gap:6px">
+        <label class="muted">导出比例（可同时多选 · 多平台适配）</label>
+        <div class="seg-group">
+          <span class="seg active"><svg class="ic-svg" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>9:16 竖屏（抖音/快手/Reels）</span>
+          <span class="seg active"><svg class="ic-svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>16:9 横屏（B站/YouTube）</span>
+          <span class="seg"><svg class="ic-svg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>1:1 方形（小红书）</span>
+        </div>
+        <span class="hint muted">同时导出多比例 = 每条切片生成多个版本，一次适配全平台</span>
+      </div>
+
+      <div class="col" style="gap:6px">
+        <label class="muted">码率</label>
+        <div class="seg-group">
+          <span class="seg">4 Mbps</span>
+          <span class="seg active">6 Mbps（推荐）</span>
+          <span class="seg">10 Mbps</span>
+          <span class="seg">VBR 自动</span>
+        </div>
+      </div>
+
+      <div class="col" style="gap:6px">
+        <label class="muted">字幕</label>
+        <div class="seg-group">
+          <span class="seg active">烧录进画面（hardcode）</span>
+          <span class="seg">外挂 SRT</span>
+          <span class="seg">不含字幕</span>
+        </div>
+      </div>
+
+      <div class="form-row" style="border:none; padding:4px 0">
+        <div class="form-label"><div class="t">自定义水印</div><div class="d">可选加自己的水印（默认无水印）</div></div>
+        <div class="form-ctrl"><div class="inline"><span class="switch"></span><span class="muted">关闭</span></div></div>
+      </div>
+
+      <div class="col" style="gap:6px">
+        <label class="muted">文件命名模板</label>
+        <input class="input" value="{projectName}_{index}_{timestamp}.mp4" readonly>
+      </div>
+
+      <div class="estimate">
+        <span>预估总大小 <b>约 96 MB</b>（5 条 × 2 比例）</span>
+        <span>预估耗时 <b>约 50 秒</b></span>
+        <span>配额消耗 <b>1 个任务</b></span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="muted" style="margin-right:auto">批量导出单次最多 20 条 · 当前队列 0 个任务</span>
+      <button class="btn ghost">取消</button>
+      <button class="btn primary">开始导出（5）</button>
+    </div>
+  </div>
+</div>
+
+<div class="annot">页面 06 · 导出弹窗 —— 对应需求 §11 导出能力（多比例同时导出/自定义水印/批量 ≤20 条）</div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>07 · 设置页 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  .settings-body { flex: 1; display: flex; min-height: 0; }
+  .set-nav { width: 180px; flex: none; border-right: 1px solid var(--border); padding: 14px 8px; background: var(--bg-panel); }
+  .set-content { flex: 1; overflow-y: auto; padding: 22px 28px; }
+  .set-content h3 { font-size: var(--fs-lg); margin-bottom: 4px; }
+  .set-content .sub { color: var(--text-3); font-size: var(--fs-sm); margin-bottom: 14px; }
+  .api-entry {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(52,211,153,.08), rgba(99,102,241,.08));
+    border: 1px solid rgba(52,211,153,.25); border-radius: var(--r-lg);
+  }
+  .api-entry .ic {
+    width: 38px; height: 38px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, var(--green), var(--primary));
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .api-entry .ic .ic-svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>视频剪辑 Agent</div>
+    <div class="side-section">项目</div>
+    <div class="side-item"><span class="dot"></span>全部项目</div>
+    <div class="side-section">功能</div>
+    <div class="side-item"><span class="dot"></span>爆款分析</div>
+    <div class="side-item"><span class="dot"></span>资源库</div>
+    <div class="side-item"><span class="dot"></span>用量统计</div>
+    <div class="side-foot"><div class="side-item active"><span class="dot"></span>设置</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="title">设置</span>
+      <div class="spacer"></div>
+      <div class="avatar-circle">李</div>
+      <button class="btn sm ghost">退出登录</button>
+    </div>
+
+    <div class="settings-body">
+      <nav class="set-nav">
+        <div class="side-item active"><span class="dot"></span>个人资料</div>
+        <div class="side-item"><span class="dot"></span>API 配置</div>
+        <div class="side-item"><span class="dot"></span>剪辑偏好</div>
+        <div class="side-item"><span class="dot"></span>存储管理</div>
+        <div class="side-item"><span class="dot"></span>通知设置</div>
+      </nav>
+
+      <div class="set-content">
+        <h3>个人资料</h3>
+        <div class="sub">本地账号信息，AI 能力通过 API Key 调用（见 API 配置）</div>
+
+        <div class="card" style="max-width:760px">
+          <div class="form-row">
+            <div class="form-label"><div class="t">头像</div></div>
+            <div class="form-ctrl"><div class="avatar-circle" style="width:56px; height:56px; border-radius:50%; font-size:20px">李</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">昵称</div></div>
+            <div class="form-ctrl"><input class="input" value="创作者小李" readonly></div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">邮箱</div></div>
+            <div class="form-ctrl"><input class="input" value="creator@example.com" readonly></div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">修改密码</div></div>
+            <div class="form-ctrl"><button class="btn sm ghost">修改密码</button></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px">API 配置</h3>
+        <div class="sub">配置大模型 API Key 后即可使用全部 AI 能力，Key 仅存本地 .env 不上传</div>
+        <div class="api-entry" style="max-width:760px">
+          <div class="ic"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></div>
+          <div class="col" style="gap:2px; flex:1">
+            <span style="font-size: var(--fs-lg); font-weight: 600">前往 API 配置页</span>
+            <span class="muted">火山方舟 LLM（ARK_API_KEY）+ 火山引擎 ASR，配 key 即用</span>
+          </div>
+          <button class="btn primary" onclick="window.location.href='11-API配置页.html'">前往配置</button>
+        </div>
+
+        <h3 style="margin-top:24px">剪辑偏好</h3>
+        <div class="sub">Agent 会参考你的偏好自动调整剪辑风格（也可在对话中临时修改）</div>
+        <div class="card" style="max-width:760px">
+          <div class="form-row">
+            <div class="form-label"><div class="t">默认字幕样式</div><div class="d">Agent 自动加字幕时的默认风格</div></div>
+            <div class="form-ctrl">
+              <div class="seg-group">
+                <span class="seg active">白色大字 + 黑描边</span>
+                <span class="seg">黄色小字</span>
+                <span class="seg">动态弹跳</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">默认 BGM 风格</div></div>
+            <div class="form-ctrl">
+              <select class="select"><option>轻快（尤克里里/民谣）</option><option>电子（都市/节奏）</option><option>舒缓（钢琴/氛围）</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">默认转场</div></div>
+            <div class="form-ctrl">
+              <select class="select"><option>淡入淡出（默认）</option><option>缩放</option><option>滑动</option><option>无转场</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">任务前展示预估</div></div>
+            <div class="form-ctrl"><div class="inline"><span class="switch on"></span><span class="muted">开启（展示预估耗时）</span></div></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px">存储管理</h3>
+        <div class="sub">本地文件系统存储，中间产物 7 天自动清理，参考视频 24 小时自动删除</div>
+        <div class="card" style="max-width:760px">
+          <div class="form-row">
+            <div class="form-label"><div class="t">存储位置</div><div class="d">本地存储根目录，可在 .env 中修改 STORAGE_DIR</div></div>
+            <div class="form-ctrl">
+              <div class="path-box">./data/media/</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">存储用量</div><div class="d">本地磁盘占用</div></div>
+            <div class="form-ctrl">
+              <div class="quota-bar"><div class="progress"><i style="width:34%"></i></div><span class="muted">1.36 GB / 4 GB</span></div>
+              <button class="btn sm ghost" style="align-self:flex-start">清理中间产物</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><div class="t">参考视频保留</div><div class="d">爆款分析的参考视频上传后 24h 自动删除</div></div>
+            <div class="form-ctrl"><div class="inline"><span class="switch on"></span><span class="muted">自动删除（推荐）</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="annot">页面 07 · SettingsPage —— 本地账号/偏好/本地存储；API Key 自行配置（跳转 API 配置页 11）；对应方案 v2.1 §9.3 存储抽象 / §9.4 鉴权</div>
+
+</body>
+</html>

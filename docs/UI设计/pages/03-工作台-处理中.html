@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>03 · 工作台 · 导入处理中 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  .workspace { flex: 1; display: flex; min-height: 0; }
+  .center { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg-app); }
+  .player-zone { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px 20px 0; min-height: 0; }
+  .player-wrap { width: 100%; max-width: 960px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); }
+  /* AI 动作流 */
+  .stream-note { font-size: var(--fs-xs); color: var(--text-3); padding: 0 2px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>视频剪辑 Agent</div>
+    <div class="side-section">当前项目</div>
+    <div class="side-item active"><span class="dot"></span>直播复盘切片</div>
+    <div class="side-section">项目</div>
+    <div class="side-item"><span class="dot"></span>课程精剪</div>
+    <div class="side-item"><span class="dot"></span>播客高光</div>
+    <div class="side-section">功能</div>
+    <div class="side-item"><span class="dot"></span>资源库</div>
+    <div class="side-item"><span class="dot"></span>用量统计</div>
+    <div class="side-foot"><div class="side-item"><span class="dot"></span>设置</div></div>
+  </aside>
+
+  <div class="main">
+    <!-- 顶部状态栏（需求 §9.1：当前阶段 / 总进度 / ETA / 累计成本） -->
+    <div class="topbar">
+      <span class="title">直播复盘切片</span>
+      <span class="tag cyan">阶段：ASR 语音识别</span>
+      <div class="top-meta" style="min-width:180px; flex:0 0 220px">
+        <div class="progress" style="flex:1"><i style="width:47%"></i></div><b>47%</b>
+      </div>
+      <div class="top-meta">ETA <b>约 1 分 20 秒</b></div>
+      <div class="top-meta">今日 <b>1 个</b> 任务</div>
+      <div class="spacer"></div>
+      <button class="btn sm ghost">取消任务</button>
+      <button class="btn sm" disabled>导出</button>
+    </div>
+
+    <div class="workspace">
+      <!-- 中央：播放器 + 透明叠加层 -->
+      <div class="center">
+        <div class="player-zone">
+          <div class="player-wrap">
+            <div class="player-screen">
+              <!-- 画面动作 pill（需求 §9.1 画面上层） -->
+              <div class="pill-stack">
+                <div class="action-pill running"><span class="ic"></span>正在 ASR 语音识别 · 62%</div>
+                <div class="action-pill done"><span class="ic"></span>转码完成 · 1080p H.264</div>
+                <div class="action-pill done"><span class="ic"></span>抽帧完成 · 每秒 1 帧</div>
+              </div>
+
+              <!-- 字幕预览（实时滚动） -->
+              <div class="subtitle-preview">
+                <span>所以这个玩法的核心，就是把高光时刻前置三秒…</span>
+              </div>
+
+              <!-- 播放控制 + 进度条叠加 -->
+              <div class="player-controls">
+                <div class="track">
+                  <div class="rail"></div>
+                  <!-- 已处理段高亮 -->
+                  <div class="played" style="width:47%; background:var(--cyan)"></div>
+                  <!-- ASR 进行中标记段 -->
+                  <div class="hl" style="left:47%; width:14%; background:rgba(34,211,238,.5)"></div>
+                  <div class="head" style="left:38%"></div>
+                </div>
+                <div class="control-row">
+                  <div class="play-btn"><svg class="ic-svg fill" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20"/></svg></div>
+                  <span class="time">01:49 / 04:46</span>
+                  <span class="tag" style="border-color:rgba(255,255,255,.25); background:transparent; color:rgba(255,255,255,.7)">1080p · 30fps</span>
+                  <div style="flex:1"></div>
+                  <span class="time"><svg class="ic-svg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+                  <span class="time"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 阶段步骤条（流水线各阶段状态 + 耗时） -->
+            <div class="stage-bar">
+              <div class="stage done"><span>导入</span><div class="bar"><i></i></div><span>5s</span></div>
+              <div class="stage done"><span>预处理</span><div class="bar"><i></i></div><span>转码 20s · 抽帧 10s</span></div>
+              <div class="stage running"><span>ASR 字幕</span><div class="bar"><i style="width:62%"></i></div><span>进行中 · 62%</span></div>
+              <div class="stage"><span>高光/章节</span><div class="bar"><i style="width:0%"></i></div><span>等待</span></div>
+              <div class="stage"><span>Agent 规划</span><div class="bar"><i style="width:0%"></i></div><span>等待</span></div>
+              <div class="stage"><span>剪切执行</span><div class="bar"><i style="width:0%"></i></div><span>等待</span></div>
+              <div class="stage"><span>导出</span><div class="bar"><i style="width:0%"></i></div><span>等待</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：AI 动作流（需求 §9.1 右侧"AI 动作流"） -->
+      <aside class="right-panel">
+        <div class="panel-head">AI 动作流<span class="tag cyan">实时</span></div>
+        <div class="panel-body scroll-y">
+          <div class="stream-note">任务 task_8f3a · 各步骤可展开查看详情</div>
+
+          <div class="agent-step">
+            <div class="head"><span class="st-ic done"></span><span class="no">1</span>
+              <span>导入视频</span><span class="dur">5s</span></div>
+          </div>
+          <div class="agent-step">
+            <div class="head"><span class="st-ic done"></span><span class="no">2</span>
+              <span>预处理 · 转码统一格式</span><span class="dur">20s</span></div>
+            <div class="detail">
+              FFmpeg 转码 → mp4 / H.264 / AAC / faststart
+              <code>ffmpeg -i source.mov -c:v libx264 -preset fast -crf 23 -c:a aac …</code>
+            </div>
+          </div>
+          <div class="agent-step">
+            <div class="head"><span class="st-ic done"></span><span class="no">3</span>
+              <span>预处理 · 抽帧与缩略图</span><span class="dur">10s</span></div>
+          </div>
+          <div class="agent-step">
+            <div class="head"><span class="st-ic running"></span><span class="no">4</span>
+              <span>ASR 语音识别<span class="tool">VolcAsrProvider</span></span><span class="dur">62%</span></div>
+            <div class="detail">
+              已识别字幕 173 条 · 说话人 2 人 · 中文
+              <div class="progress" style="margin-top:6px"><i style="width:62%"></i></div>
+            </div>
+          </div>
+          <div class="agent-step">
+            <div class="head"><span class="st-ic pending"></span><span class="no">5</span>
+              <span>高光 / 章节检测</span><span class="dur">等待</span></div>
+          </div>
+
+          <div class="stream-note" style="margin-top:auto">事件流通过 SSE 实时推送（&lt;500ms 延迟）· 成本随 cost_update 事件累计</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="annot">页面 03 · 工作台-处理中 —— 对应需求 §9 进度透明交互规范 / §17 典型处理流水线；方案 §11.2 播放器叠加层</div>
+
+</body>
+</html>

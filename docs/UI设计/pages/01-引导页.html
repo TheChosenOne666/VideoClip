@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>01 · 登录 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh;
+    background:
+      radial-gradient(60% 50% at 20% 10%, rgba(99,102,241,.12), transparent 60%),
+      radial-gradient(50% 40% at 85% 85%, rgba(34,211,238,.08), transparent 60%),
+      var(--bg-app);
+  }
+  .auth-foot .hint-line { display: flex; align-items: center; gap: 6px; justify-content: center; color: var(--text-3); font-size: var(--fs-xs); margin-top: 10px; }
+  .auth-foot .hint-line .ic-svg { width: 12px; height: 12px; color: var(--green); }
+</style>
+</head>
+<body>
+
+<div class="auth-card">
+  <div class="auth-head">
+    <div class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
+    <h1>欢迎回来</h1>
+    <p>登录本地视频剪辑 Agent</p>
+  </div>
+
+  <div class="auth-body">
+    <div class="auth-tabs">
+      <div class="auth-tab active">登录</div>
+      <div class="auth-tab">注册</div>
+    </div>
+
+    <div class="col" style="gap:6px">
+      <label class="muted">邮箱</label>
+      <input class="input" value="creator@example.com" readonly>
+    </div>
+    <div class="col" style="gap:6px">
+      <label class="muted">密码</label>
+      <input class="input" type="password" value="••••••••••" readonly>
+    </div>
+
+    <div class="row" style="justify-content: space-between; flex: 1">
+      <label class="check checked"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>记住我</label>
+      <a class="muted" style="color: var(--primary-hover)">忘记密码？</a>
+    </div>
+
+    <button class="btn primary lg block">登录</button>
+  </div>
+
+  <div class="auth-foot">
+    还没有账号？<a style="color: var(--primary-hover)">立即注册</a>
+    <div class="hint-line"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>本地部署 · 配置 API Key 后即可使用，无任务配额限制</div>
+  </div>
+</div>
+
+<div class="annot">页面 01 · Login —— 本地账号 JWT 认证（邮箱+密码）；对应方案 v2.1 §7.1 认证 API / §9.4 鉴权</div>
+
+</body>
+</html>

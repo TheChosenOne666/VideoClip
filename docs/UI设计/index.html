@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>视频剪辑 Agent — UI 设计稿总览</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0e1014; color: #eef1f8; min-height: 100vh; padding: 48px 40px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { margin-bottom: 36px; }
+  header .badge {
+    display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 12px;
+    background: rgba(99,102,241,.16); color: #818cf8; margin-bottom: 14px;
+  }
+  header .badge.amber { background: rgba(245,158,11,.14); color: #f59e0b; margin-left: 6px; }
+  header .badge.green { background: rgba(52,211,153,.14); color: #34d399; margin-left: 6px; }
+  header h1 { font-size: 30px; margin-bottom: 10px; }
+  header p { color: #9aa3b8; font-size: 14px; line-height: 1.8; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .card {
+    display: block; background: #161922; border: 1px solid #262c3d; border-radius: 14px;
+    padding: 20px; transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: #6366f1; transform: translateY(-2px); }
+  .card .no { font-size: 12px; color: #5d6579; font-family: Consolas, monospace; }
+  .card h3 { font-size: 16px; margin: 8px 0 6px; color: #eef1f8; display: flex; align-items: center; gap: 6px; }
+  .card h3 .ic-svg { width: 17px; height: 17px; color: #f59e0b; }
+  .card p { font-size: 12.5px; color: #9aa3b8; line-height: 1.7; }
+  .card .tags { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .card .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    background: #1c2030; color: #9aa3b8; border: 1px solid #262c3d;
+  }
+  .card .tag.p0 { background: rgba(248,113,113,.12); color: #f87171; border-color: transparent; }
+  .card .tag.p1 { background: rgba(245,158,11,.12); color: #f59e0b; border-color: transparent; }
+  .card .tag.new { background: rgba(52,211,153,.14); color: #34d399; border-color: transparent; }
+  footer { margin-top: 36px; color: #5d6579; font-size: 12px; line-height: 1.8; }
+  a { text-decoration: none; }
+  .changelog { margin-top: 20px; padding: 14px 18px; border-radius: 10px; background: #161922; border: 1px solid #262c3d; }
+  .changelog h4 { font-size: 13px; color: #818cf8; margin-bottom: 8px; }
+  .changelog li { font-size: 12.5px; color: #9aa3b8; line-height: 1.9; list-style: none; padding-left: 14px; position: relative; }
+  .changelog li::before { content: "→"; position: absolute; left: 0; color: #f59e0b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">UI 设计稿 · v2.1</span>
+    <span class="badge green">本地优先</span>
+    <span class="badge amber">配 key 即用</span>
+    <h1>视频剪辑 Agent — 页面 UI 设计</h1>
+    <p>依据《需求分析文档 v1.0》与《方案设计文档 v2.1》§11 前端架构绘制。本地优先工具：git clone 后配置大模型 API Key 即可使用，无需 GPU/本地模型。以「视频播放器为中央工作台」，AI 剪辑动作通过透明叠加层实时呈现。视频合成采用 <b style="color:#818cf8">FFmpeg + Remotion</b> 协同；AI 能力走火山方舟 LLM + 火山 ASR API。差异化功能：<b style="color:#f59e0b">爆款分析</b>——上传参考视频，AI 提取爆款特征，一键复用。深色主题，自定义 SVG 图标，静态 HTML + CSS 无外部依赖。</p>
+  </header>
+
+  <div class="changelog">
+    <h4>v1.0 → v2.1 核心变更</h4>
+    <ul>
+      <li>SaaS 多用户 → 本地优先（git clone + 配 key 即用，无需 GPU）</li>
+      <li>API Key 平台托管 → 用户自行配置（火山方舟 + 火山 ASR），新增页面 11 · API 配置</li>
+      <li>云端对象存储 → 本地文件系统默认（OSS 可选，Storage 接口抽象）</li>
+      <li>纯 FFmpeg → FFmpeg + Remotion 协同（动态字幕/模板化合成走 Remotion）</li>
+      <li>套餐订阅计费 → 无计费，用量页改为本地用量统计</li>
+      <li>免费版带水印 → 默认无水印</li>
+      <li>emoji 图标 → 自定义 SVG 图标系统（.ic-svg，无 CDN 依赖）</li>
+      <li>登录方式精简：邮箱+微信+手机 → 仅邮箱+密码（本地 JWT）</li>
+    </ul>
+  </div>
+
+  <div class="grid" style="margin-top: 24px">
+    <a class="card" href="pages/01-引导页.html">
+      <span class="no">01</span>
+      <h3>登录 Login</h3>
+      <p>本地账号登录：邮箱+密码，JWT 鉴权。无第三方登录，无注册配额限制。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 0</span><span class="tag">认证</span></div>
+    </a>
+    <a class="card" href="pages/02-项目主页.html">
+      <span class="no">02</span>
+      <h3>项目主页 Home</h3>
+      <p>侧边栏项目列表 + 卡片宫格。新建项目（本地上传），爆款分析入口，用户头像。无直链下载。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 0</span><span class="tag">项目管理</span></div>
+    </a>
+    <a class="card" href="pages/03-工作台-处理中.html">
+      <span class="no">03</span>
+      <h3>工作台 · 处理中</h3>
+      <p>核心工作台。视频播放器 + 透明叠加层：动作 pill、进度条阶段标记、阶段步骤条、AI 动作流、顶部状态栏。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 1</span><span class="tag">透明叠加层</span></div>
+    </a>
+    <a class="card" href="pages/04-工作台-拆条切片.html">
+      <span class="no">04</span>
+      <h3>工作台 · 拆条切片</h3>
+      <p>高光检测完成态：进度条高光区段色块 + 章节标记，底部可拖动时间轴，右侧切片卡片列表，批量导出。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 1</span><span class="tag">高光打点</span></div>
+    </a>
+    <a class="card" href="pages/05-工作台-对话剪辑.html">
+      <span class="no">05</span>
+      <h3>工作台 · 对话式剪辑</h3>
+      <p>右侧对话面板多轮交互，自然语言驱动剪辑；Agent 每步动作 pill 叠加画面，支持撤销/重做。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 2</span><span class="tag">Agent 对话</span></div>
+    </a>
+    <a class="card" href="pages/06-导出弹窗.html">
+      <span class="no">06</span>
+      <h3>导出弹窗 Export</h3>
+      <p>多比例同时导出（9:16 竖屏 / 16:9 横屏 / 1:1 方形），格式/分辨率/码率/字幕/命名模板。默认无水印。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 1</span><span class="tag">多比例导出</span></div>
+    </a>
+    <a class="card" href="pages/07-设置页.html">
+      <span class="no">07</span>
+      <h3>设置页 Settings</h3>
+      <p>个人资料、剪辑偏好、本地存储管理、API 配置入口。API Key 自行配置（跳转 API 配置页）。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 0</span><span class="tag">本地存储</span></div>
+    </a>
+    <a class="card" href="pages/08-资源库.html">
+      <span class="no">08</span>
+      <h3>资源库 AssetLibrary</h3>
+      <p>配乐 / 贴纸 / 模板 / 字体四类资源管理，内置 + 自定义上传，供 Agent 剪辑时调用。</p>
+      <div class="tags"><span class="tag p1">P1</span><span class="tag">Phase 3</span><span class="tag">素材库</span></div>
+    </a>
+    <a class="card" href="pages/09-用量统计.html">
+      <span class="no">09</span>
+      <h3>用量统计 Usage</h3>
+      <p>本地用量统计：今日/本月任务数、本地存储占用、7 日任务趋势、任务明细表。无配额限制、无计费。</p>
+      <div class="tags"><span class="tag p0">P0</span><span class="tag">Phase 0</span><span class="tag">用量统计</span></div>
+    </a>
+    <a class="card" href="pages/10-爆款分析.html" style="border-color: rgba(245,158,11,.3)">
+      <span class="no">10</span>
+      <h3><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> 爆款分析 Viral</h3>
+      <p>差异化功能：上传参考视频 → AI 提取爆款特征（钩子/节奏/字幕/BGM/结构）→ 生成特征卡 → 一键应用到目标视频。参考视频 24h 自动删除。</p>
+      <div class="tags"><span class="tag new">差异化</span><span class="tag p1">P1</span><span class="tag">Phase 2</span><span class="tag">爆款复用</span></div>
+    </a>
+    <a class="card" href="pages/11-API配置页.html" style="border-color: rgba(52,211,153,.3)">
+      <span class="no">11</span>
+      <h3>API 配置 ApiKeys</h3>
+      <p>配置大模型 API Key：火山方舟 LLM（ARK_API_KEY）+ 火山引擎 ASR。配 key 即用，key 仅存本地 .env 不上传。服务连通性检测。</p>
+      <div class="tags"><span class="tag new">新增</span><span class="tag p0">P0</span><span class="tag">Phase 0</span><span class="tag">配 key 即用</span></div>
+    </a>
+  </div>
+
+  <footer>
+    设计说明：所有页面共用 <code>css/common.css</code> 设计系统（色板 / 组件 / SVG 图标 / 布局变量）。页面间引用均为相对路径，可整体拷贝。<br>
+    对应文档：《需求分析文档 v1.0》§3 用户旅程 / §8 爆款分析规范 / §9 进度透明交互规范；《方案设计文档 v2.1》§9 关键技术 / §11 前端架构 / §12 快速启动。
+  </footer>
+</div>
+</body>
+</html>

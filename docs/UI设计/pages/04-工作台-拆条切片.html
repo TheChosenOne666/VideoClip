@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>04 · 工作台 · 拆条切片 — 视频剪辑 Agent</title>
+<link rel="stylesheet" href="../css/common.css">
+<style>
+  .workspace { flex: 1; display: flex; min-height: 0; }
+  .center { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .player-zone { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px 20px; min-height: 0; }
+  .player-wrap { width: 100%; max-width: 960px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); }
+
+  /* 底部时间轴（可拖动调整高光区段） */
+  .timeline { flex: none; background: var(--bg-panel); border-top: 1px solid var(--border); padding: 10px 20px 14px; }
+  .tl-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: var(--fs-sm); color: var(--text-2); }
+  .tl-ruler { position: relative; height: 14px; display: flex; justify-content: space-between; color: var(--text-3); font-size: 10px; padding: 0 2px; }
+  .tl-track { position: relative; height: 52px; border-radius: var(--r-sm); background: var(--bg-input); border: 1px solid var(--border); overflow: hidden; }
+  .tl-frames { position: absolute; inset: 0; display: flex; }
+  .tl-frames i { flex: 1; border-right: 1px solid rgba(255,255,255,.05); background: linear-gradient(135deg,#232840,#151928); }
+  .tl-hl {
+    position: absolute; top: 0; bottom: 0; border-radius: 4px;
+    background: rgba(245,158,11,.28); border: 1px solid var(--amber);
+  }
+  .tl-hl .grip { position: absolute; top: 0; bottom: 0; width: 7px; background: var(--amber); border-radius: 3px; }
+  .tl-hl .grip.l { left: -1px; } .tl-hl .grip.r { right: -1px; }
+  .tl-hl .lb { position: absolute; top: 3px; left: 12px; font-size: 10px; color: var(--amber); white-space: nowrap; }
+  .tl-chapter { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--cyan); }
+  .tl-playhead { position: absolute; top: -2px; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.7); }
+  .legend { display: flex; gap: 14px; font-size: var(--fs-xs); color: var(--text-3); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  .clip-head-row { display: flex; align-items: center; gap: 8px; flex: none; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-badge"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>视频剪辑 Agent</div>
+    <div class="side-section">当前项目</div>
+    <div class="side-item active"><span class="dot"></span>直播复盘切片</div>
+    <div class="side-section">项目</div>
+    <div class="side-item"><span class="dot"></span>课程精剪</div>
+    <div class="side-item"><span class="dot"></span>播客高光</div>
+    <div class="side-section">功能</div>
+    <div class="side-item"><span class="dot"></span>资源库</div>
+    <div class="side-item"><span class="dot"></span>用量统计</div>
+    <div class="side-foot"><div class="side-item"><span class="dot"></span>设置</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="title">直播复盘切片</span>
+      <span class="tag green">高光检测完成</span>
+      <div class="top-meta">识别高光 <b>5 段</b></div>
+      <div class="top-meta">章节 <b>4 个</b></div>
+      <div class="top-meta">今日 <b>2 个</b> 任务</div>
+      <div class="spacer"></div>
+      <button class="btn sm ghost">重新检测</button>
+      <button class="btn sm primary">生成切片</button>
+    </div>
+
+    <div class="workspace">
+      <div class="center">
+        <div class="player-zone">
+          <div class="player-wrap">
+            <div class="player-screen">
+              <div class="pill-stack">
+                <div class="action-pill done"><span class="ic"></span>ASR 完成 · 字幕 281 条</div>
+                <div class="action-pill done"><span class="ic"></span>高光打点完成 · 5 段</div>
+              </div>
+              <div class="subtitle-preview">
+                <span>这波操作直接决定了整场比赛的走向</span>
+              </div>
+              <div class="player-controls">
+                <div class="track">
+                  <div class="rail"></div>
+                  <div class="played" style="width:35%"></div>
+                  <!-- 高光区段色块 -->
+                  <div class="hl" style="left:6%;  width:9%"></div>
+                  <div class="hl" style="left:22%; width:7%"></div>
+                  <div class="hl" style="left:38%; width:11%"></div>
+                  <div class="hl" style="left:63%; width:8%"></div>
+                  <div class="hl" style="left:82%; width:10%"></div>
+                  <!-- 章节标记 -->
+                  <div class="chapter" style="left:0%"></div>
+                  <div class="chapter" style="left:25%"></div>
+                  <div class="chapter" style="left:55%"></div>
+                  <div class="chapter" style="left:78%"></div>
+                  <div class="head" style="left:35%"></div>
+                </div>
+                <div class="control-row">
+                  <div class="play-btn"><svg class="ic-svg fill" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></div>
+                  <span class="time">01:40 / 04:46</span>
+                  <span class="tag" style="border-color:rgba(255,255,255,.25); background:transparent; color:rgba(255,255,255,.7)">1080p · 30fps</span>
+                  <div style="flex:1"></div>
+                  <span class="time"><svg class="ic-svg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span><span class="time"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部时间轴：可拖动调整高光区段（需求 §3.1 步骤 6） -->
+        <div class="timeline">
+          <div class="tl-head">
+            <b style="color:var(--text-1)">时间轴</b>
+            <span class="muted">拖动高光区段边缘可微调范围 · 双击空白处新增手动片段</span>
+            <div style="flex:1"></div>
+            <button class="btn sm ghost">＋ 手动打点</button>
+          </div>
+          <div class="tl-ruler"><span>0:00</span><span>1:00</span><span>2:00</span><span>3:00</span><span>4:00</span><span>4:46</span></div>
+          <div class="tl-track">
+            <div class="tl-frames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="tl-hl" style="left:6%;  width:9%"><span class="grip l"></span><span class="lb">高光 1 · 0.92</span><span class="grip r"></span></div>
+            <div class="tl-hl" style="left:22%; width:7%"><span class="grip l"></span><span class="lb">高光 2 · 0.87</span><span class="grip r"></span></div>
+            <div class="tl-hl" style="left:38%; width:11%"><span class="grip l"></span><span class="lb">高光 3 · 0.95</span><span class="grip r"></span></div>
+            <div class="tl-hl" style="left:63%; width:8%"><span class="grip l"></span><span class="lb">高光 4 · 0.81</span><span class="grip r"></span></div>
+            <div class="tl-hl" style="left:82%; width:10%"><span class="grip l"></span><span class="lb">高光 5 · 0.88</span><span class="grip r"></span></div>
+            <div class="tl-chapter" style="left:25%"></div>
+            <div class="tl-chapter" style="left:55%"></div>
+            <div class="tl-chapter" style="left:78%"></div>
+            <div class="tl-playhead" style="left:35%"></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--amber)"></i>高光区段（可拖动）</span>
+            <span><i style="background:var(--cyan)"></i>章节标记</span>
+            <span><i style="background:#fff"></i>播放头</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：切片列表（需求 §3.1 步骤 7-8） -->
+      <aside class="right-panel">
+        <div class="panel-head">切片<span class="tag amber">5 条</span>
+          <div style="flex:1"></div>
+          <label class="check checked" style="font-size:var(--fs-xs)"><span class="box"><svg class="ic-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>全选</label>
+        </div>
+        <div class="panel-body scroll-y">
+          <div class="clip-card">
+            <div class="thumb"><span class="dur">0:26</span></div>
+            <div class="info">
+              <div class="name">开局三连决胜时刻</div>
+              <div class="meta">0:17 – 0:43</div>
+              <div class="row" style="gap:6px"><span class="score">★ 高光分 0.95</span><span class="tag">已烧录字幕</span></div>
+              <div class="row" style="gap:6px"><button class="btn sm ghost">预览</button><button class="btn sm ghost">调整</button></div>
+            </div>
+          </div>
+          <div class="clip-card">
+            <div class="thumb"><span class="dur">0:18</span></div>
+            <div class="info">
+              <div class="name">战术布置全解析</div>
+              <div class="meta">1:03 – 1:21</div>
+              <div class="row" style="gap:6px"><span class="score">★ 高光分 0.92</span></div>
+              <div class="row" style="gap:6px"><button class="btn sm ghost">预览</button><button class="btn sm ghost">调整</button></div>
+            </div>
+          </div>
+          <div class="clip-card">
+            <div class="thumb"><span class="dur">0:32</span></div>
+            <div class="info">
+              <div class="name">中路团战逆转</div>
+              <div class="meta">1:49 – 2:21</div>
+              <div class="row" style="gap:6px"><span class="score">★ 高光分 0.88</span><span class="tag cyan">含 BGM</span></div>
+              <div class="row" style="gap:6px"><button class="btn sm ghost">预览</button><button class="btn sm ghost">调整</button></div>
+            </div>
+          </div>
+          <div class="clip-card">
+            <div class="thumb"><span class="dur">0:22</span></div>
+            <div class="info">
+              <div class="name">教练赛后点评金句</div>
+              <div class="meta">3:00 – 3:22</div>
+              <div class="row" style="gap:6px"><span class="score">★ 高光分 0.87</span></div>
+              <div class="row" style="gap:6px"><button class="btn sm ghost">预览</button><button class="btn sm ghost">调整</button></div>
+            </div>
+          </div>
+          <div class="clip-card">
+            <div class="thumb"><span class="dur">0:28</span></div>
+            <div class="info">
+              <div class="name">终场哨响高光混剪</div>
+              <div class="meta">3:54 – 4:22</div>
+              <div class="row" style="gap:6px"><span class="score">★ 高光分 0.81</span></div>
+              <div class="row" style="gap:6px"><button class="btn sm ghost">预览</button><button class="btn sm ghost">调整</button></div>
+            </div>
+          </div>
+
+          <div style="flex:none; display:flex; gap:8px; margin-top:2px">
+            <button class="btn ghost block">二次调整</button>
+            <button class="btn primary block">批量导出（5）</button>
+          </div>
+          <span class="muted" style="flex:none">批量导出单次最多 20 条</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="annot">页面 04 · 工作台-拆条切片 —— 对应需求 §3.1 步骤 5-8 / §9.1 进度条叠加；切片卡片 = 缩略图 + 时长 + 高光分</div>
+
+</body>
+</html>

@@ -71,3 +71,10 @@ tmp/
 coverage/
 *.lcov
 .nyc_output/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
